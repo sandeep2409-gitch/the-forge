@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORGE IDE</title>
+    <meta name="description" content="Offline IDE — Python, JavaScript, Java & C in the browser.">
+    <!-- Fonts: async so they never block first paint -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        onload="this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    </noscript>
+
+    <!-- CodeMirror core -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/monokai.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+
+    <!-- Language modes: Python · JavaScript · Java · C -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+
+    <!-- Addons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/hint/show-hint.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/foldgutter.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/hint/show-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/hint/anyword-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/hint/javascript-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/selection/active-line.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/foldcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/foldgutter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/brace-fold.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/indent-fold.min.js"></script>
+
+    <!-- Xterm.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <script type="module" src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ── Loading overlay ── -->
+    <div id="loading-overlay">
+        <div class="load-logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10" fill="#5B9BF8" stroke="#5B9BF8" stroke-width="0.5"
+                    stroke-linejoin="round" />
+            </svg>
+            FORGE
+        </div>
+        <div class="load-bar-wrap">
+            <div class="load-bar"></div>
+        </div>
+        <div class="load-msg" id="load-msg">Initializing…</div>
+    </div>
+
+    <!-- ── Save toast ── -->
+    <div id="save-toast">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12" />
+        </svg>
+        Saved
+    </div>
+
+    <div id="app">
+
+        <!-- ── TOP BAR ── -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <polygon points="13,2 3,14 12,14 11,22 21,10 12,10" fill="#fff" />
+                        </svg>
+                    </div>
+                    <span class="logo-label"><em>FORGE</em></span>
+                </div>
+            </div>
+
+            <div class="topbar-center">
+                <button class="tb-btn" id="new-file-btn" title="New File  Ctrl+N">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="12" y1="11" x2="12" y2="17" />
+                        <line x1="9" y1="14" x2="15" y2="14" />
+                    </svg>
+                    New
+                </button>
+                <button class="tb-btn" id="save-btn" title="Save  Ctrl+S">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                        <polyline points="17 21 17 13 7 13 7 21" />
+                        <polyline points="7 3 7 8 15 8" />
+                    </svg>
+                    Save
+                </button>
+                <div class="tb-sep"></div>
+                <button class="run-btn" id="run-btn" title="Run  Ctrl+Enter">
+                    <!-- Play icon (shown when idle) -->
+                    <svg class="run-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                    </svg>
+                    <!-- Spinner (shown when loading) -->
+                    <svg class="run-spinner" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="9" stroke-opacity=".2" />
+                        <path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round" />
+                    </svg>
+                    Run
+                </button>
+                <select id="runtime-selector" class="runtime-select" title="Select Runtime">
+                    <option value="pyodide">🐍 Python (Pyodide)</option>
+                    <option value="webcontainer">⬡ JavaScript (Node.js)</option>
+                    <option value="repl_jsh">☕ Java (Terminal)</option>
+                    <option value="repl_jsh_c">⚙ C (Terminal)</option>
+                </select>
+            </div>
+
+            <div class="topbar-right">
+                <select id="theme-selector" class="runtime-select" title="Editor Theme">
+                    <option value="monokai">Monokai</option>
+                    <option value="dracula">Dracula</option>
+                    <option value="material-darker">Material</option>
+                </select>
+                <div class="status-pill" id="status-pill">
+                    <span class="status-dot loading" id="network-status"></span>
+                    <span id="network-text">Initializing…</span>
+                </div>
+                <button class="tb-icon-btn" id="shortcuts-btn" title="Shortcuts  ?">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ── TAB BAR ── -->
+        <div class="tabbar" id="editor-tabs"></div>
+
+        <!-- ── WORKSPACE ── -->
+        <div class="workspace" id="workspace">
+
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-head">
+                    <span class="sidebar-label">Explorer</span>
+                    <button class="icon-btn" id="new-file-btn2" title="New File  Ctrl+N">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="12" y1="11" x2="12" y2="17" />
+                            <line x1="9" y1="14" x2="15" y2="14" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="file-tree" id="file-tree">
+                    <div class="empty-state">Loading…</div>
+                </div>
+            </aside>
+
+            <!-- Sidebar drag handle -->
+            <div class="drag-h" id="sidebar-drag"></div>
+
+            <!-- Editor + Terminal column -->
+            <main class="editor-col">
+                <div class="editor-wrap" id="editor-wrap">
+                    <div id="editor-mount"></div>
+                    <!-- No-file welcome state -->
+                    <div class="no-file" id="no-file">
+                        <div class="no-file-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white"
+                                stroke-width="0.6">
+                                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10" />
+                            </svg>
+                        </div>
+                        <h3>FORGE IDE</h3>
+                        <p>Open a file from the sidebar or create a new one</p>
+                        <div class="nf-shortcuts">
+                            <div class="nf-key" id="nf-new">New file <kbd>Ctrl+N</kbd></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vertical drag handle -->
+                <div class="drag-v" id="panel-drag"></div>
+
+                <!-- Terminal -->
+                <div class="term-panel" id="term-panel">
+                    <div class="term-head">
+                        <div class="term-tabs">
+                            <span class="term-tab active" id="term-tab">
+                                <span class="sh-dot"></span>
+                                TERMINAL
+                            </span>
+                        </div>
+                        <div class="term-actions">
+                            <button class="icon-btn" id="term-toggle-btn" title="Toggle  Ctrl+`">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <polyline points="18 15 12 9 6 15" />
+                                </svg>
+                            </button>
+                            <button class="icon-btn" id="clear-term-btn" title="Clear">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="term-body" id="terminal-output"></div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ── STATUS BAR ── -->
+        <div class="statusbar">
+            <div class="sb-left">
+                <span id="sb-lang">—</span>
+                <span class="sb-sep">│</span>
+                <span id="sb-runtime">Python</span>
+                <span class="sb-sep">│</span>
+                <span id="sb-lines">0 lines</span>
+            </div>
+            <div class="sb-right">
+                <span id="sb-sel"></span>
+                <span id="sb-cursor">Ln 1, Col 1</span>
+                <span class="sb-sep">│</span>
+                <span>UTF-8</span>
+                <span class="sb-sep">│</span>
+                <button class="sb-font-btn" id="font-dec-btn" title="Decrease font size">A−</button>
+                <button class="sb-font-btn" id="font-inc-btn" title="Increase font size">A+</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── PLOT MODAL ── -->
+    <div class="modal-backdrop closed" id="plot-modal">
+        <div class="modal">
+            <div class="modal-head">
+                <span>Plot Output</span>
+                <button class="icon-btn" id="close-plot-btn">✕</button>
+            </div>
+            <div class="modal-body plot-body">
+                <img id="plot-image" src="" alt="Plot">
+            </div>
+        </div>
+    </div>
+
+    <!-- ── SHORTCUTS MODAL ── -->
+    <div class="modal-backdrop closed" id="shortcuts-modal">
+        <div class="modal shortcuts-modal">
+            <div class="modal-head">
+                <span>Keyboard Shortcuts</span>
+                <button class="icon-btn" id="close-shortcuts-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcut-grid">
+                    <div class="shortcut-col">
+                        <div class="sc-group-title">Editor</div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>Enter</kbd></div><span>Run code</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>S</kbd></div><span>Save file</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>Space</kbd></div><span>Autocomplete</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>F</kbd></div><span>Find</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>H</kbd></div><span>Find &amp; Replace</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>/</kbd></div><span>Toggle comment</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>]</kbd></div><span>Indent</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>[</kbd></div><span>Outdent</span>
+                        </div>
+                    </div>
+                    <div class="shortcut-col">
+                        <div class="sc-group-title">Files &amp; Panels</div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>N</kbd></div><span>New file</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>W</kbd></div><span>Close tab</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>Tab</kbd></div><span>Next tab</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>`</kbd></div><span>Toggle terminal</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>B</kbd></div><span>Toggle sidebar</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>?</kbd></div><span>This screen</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Esc</kbd></div><span>Close modal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
