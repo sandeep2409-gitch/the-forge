@@ -154,6 +154,15 @@
                     <span class="status-dot loading" id="network-status"></span>
                     <span id="network-text">Initializing…</span>
                 </div>
+                <!-- AI Assistant Button -->
+                <button class="ai-topbar-btn" id="ai-toggle-btn" title="AI Assistant (NVIDIA)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a10 10 0 1 0 10 10" />
+                        <path d="M12 8v4l3 3" />
+                        <circle cx="19" cy="5" r="3" fill="currentColor" stroke="none" />
+                    </svg>
+                    AI
+                </button>
                 <button class="tb-icon-btn" id="shortcuts-btn" title="Shortcuts  ?">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="10" />
@@ -244,6 +253,98 @@
                     <div class="term-body" id="terminal-output"></div>
                 </div>
             </main>
+
+            <!-- AI Chat Panel -->
+            <aside class="ai-panel" id="ai-panel">
+                <div class="ai-panel-head">
+                    <div class="ai-panel-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="#76B900" stroke-width="1.5" />
+                            <path d="M8 12h8M12 8v8" stroke="#76B900" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                        <span>AI Assistant</span>
+                        <span class="ai-model-badge">NVIDIA NIM</span>
+                    </div>
+                    <div class="ai-panel-actions">
+                        <button class="icon-btn" id="ai-settings-btn" title="API Key Settings">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
+                            </svg>
+                        </button>
+                        <button class="icon-btn" id="ai-close-btn" title="Close AI Panel">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M18 6L6 18M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick actions -->
+                <div class="ai-quick-actions">
+                    <button class="ai-quick-btn" id="ai-explain-btn" title="Explain current file">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 16v-4M12 8h.01" />
+                        </svg>
+                        Explain
+                    </button>
+                    <button class="ai-quick-btn" id="ai-review-btn" title="Review & suggest improvements">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 11l3 3L22 4" />
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                        </svg>
+                        Review
+                    </button>
+                    <button class="ai-quick-btn" id="ai-optimize-btn" title="Optimize code">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        Optimize
+                    </button>
+                    <button class="ai-quick-btn" id="ai-fix-btn" title="Fix last error from terminal">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                        </svg>
+                        Fix Error
+                    </button>
+                </div>
+
+                <!-- Chat messages -->
+                <div class="ai-messages" id="ai-messages">
+                    <div class="ai-welcome">
+                        <div class="ai-welcome-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="#76B900" stroke-width="1.2"
+                                    stroke-dasharray="3 2" />
+                                <path d="M8 12h8M12 8v8" stroke="#76B900" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <p class="ai-welcome-title">NVIDIA AI Assistant</p>
+                        <p class="ai-welcome-sub">Powered by <strong>Meta Llama 3.3 70B</strong> via NVIDIA NIM. Ask me
+                            anything about your code!</p>
+                        <p class="ai-welcome-hint">Set your NVIDIA API key via the ⚙ button above.</p>
+                    </div>
+                </div>
+
+                <!-- Input area -->
+                <div class="ai-input-area">
+                    <textarea class="ai-input" id="ai-input" placeholder="Ask about your code…" rows="1"></textarea>
+                    <button class="ai-send-btn" id="ai-send-btn" title="Send (Enter)">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22 2L11 13" />
+                            <path d="M22 2L15 22 11 13 2 9l20-7z" fill="currentColor" />
+                        </svg>
+                    </button>
+                </div>
+            </aside>
         </div>
 
         <!-- ── STATUS BAR ── -->
@@ -266,6 +367,56 @@
             </div>
         </div>
 
+    </div>
+
+    <!-- ── NVIDIA API KEY MODAL ── -->
+    <div class="modal-backdrop closed" id="ai-settings-modal">
+        <div class="modal ai-settings-modal-box">
+            <div class="modal-head">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="#76B900" stroke-width="1.5" />
+                        <path d="M8 12h8M12 8v8" stroke="#76B900" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                    NVIDIA API Key
+                </div>
+                <button class="icon-btn" id="close-ai-settings-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="ai-settings-desc">Enter your <strong>NVIDIA AI Foundation</strong> API key to enable AI
+                    features. Get one free at <a href="https://build.nvidia.com" target="_blank"
+                        rel="noopener">build.nvidia.com</a>.</p>
+                <div class="ai-settings-field">
+                    <label for="nvidia-api-key-input">API Key</label>
+                    <div class="ai-key-input-wrap">
+                        <input type="password" id="nvidia-api-key-input" placeholder="nvapi-xxxxxxxxxxxxxxxxxxxx"
+                            autocomplete="off" spellcheck="false" />
+                        <button class="ai-key-toggle-btn" id="ai-key-toggle-btn" title="Show/Hide">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="ai-settings-model">
+                    <label for="nvidia-model-select">Model</label>
+                    <select id="nvidia-model-select" class="runtime-select" style="width:100%;margin-top:6px;">
+                        <option value="meta/llama-3.3-70b-instruct">Meta Llama 3.3 70B Instruct (recommended)</option>
+                        <option value="meta/llama-3.1-8b-instruct">Meta Llama 3.1 8B Instruct (fast)</option>
+                        <option value="mistralai/mixtral-8x22b-instruct-v0.1">Mistral Mixtral 8x22B</option>
+                        <option value="deepseek-ai/deepseek-r1">DeepSeek R1</option>
+                        <option value="nvidia/llama-3.1-nemotron-70b-instruct">NVIDIA Nemotron 70B</option>
+                    </select>
+                </div>
+                <div class="ai-settings-actions">
+                    <button class="ai-settings-clear-btn" id="ai-key-clear-btn">Clear Key</button>
+                    <button class="ai-settings-save-btn" id="ai-key-save-btn">Save Key</button>
+                </div>
+                <div class="ai-key-status" id="ai-key-status"></div>
+            </div>
+        </div>
     </div>
 
     <!-- ── PLOT MODAL ── -->
@@ -333,6 +484,10 @@
                         </div>
                         <div class="sc-row">
                             <div class="sc-keys"><kbd>Ctrl</kbd><kbd>B</kbd></div><span>Toggle sidebar</span>
+                        </div>
+                        <div class="sc-row">
+                            <div class="sc-keys"><kbd>Ctrl</kbd><kbd>⇧</kbd><kbd>A</kbd></div><span>Toggle AI
+                                panel</span>
                         </div>
                         <div class="sc-row">
                             <div class="sc-keys"><kbd>?</kbd></div><span>This screen</span>
